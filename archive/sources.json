@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "rail_pa_total.json",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_pa_total?format=JSON&lang=en&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=LV&geo=LT&geo=LU&geo=HU&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=NO&geo=CH&geo=LI&geo=BA&geo=ME&geo=MK&geo=TR&geo=UA",
+      "bytes": 20430,
+      "updatedByEurostat": "2026-12-14T23:00:00+0100",
+      "sha256": "9a7b1eb5e699e548ed8a19c95a5ac6268106e50532c03091e6a6d79938fda879"
+    },
+    {
+      "name": "demo_gind.json",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&lang=en&indic_de=AVG&sinceTimePeriod=2004&geo=EU27_2020&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=LV&geo=LT&geo=LU&geo=HU&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&geo=NO&geo=CH&geo=LI&geo=BA&geo=ME&geo=MK&geo=TR&geo=UA",
+      "bytes": 15604,
+      "updatedByEurostat": "2026-11-26T11:00:00+0100",
+      "sha256": "a5f79b3d6e5a8785d3cff8388a430078978fd38ae63b33a7b3b82c25b342e5b3"
+    }
+  ]
+}

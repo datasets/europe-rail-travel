@@ -1,0 +1,370 @@
+{
+  "name": "europe-rail-travel",
+  "title": "Rail Travel in Europe by Country",
+  "description": "How far people travel by train in 33 European countries, each year since 2004, in total and for each resident. Spain is up by a third since 2019; Greece is down by more than 40%.",
+  "keywords": [
+    "rail travel by country",
+    "europe train travel statistics",
+    "passenger kilometres by country",
+    "rail passengers europe",
+    "train travel per person",
+    "spain rail passengers",
+    "eurostat rail"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; Eurostat's figures remain under Eurostat's own reuse policy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, rail passenger transport, annual totals (rail_pa_total)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/rail_pa_total/default/table?lang=en"
+    },
+    {
+      "title": "Eurostat, average population (demo_gind)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=en"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 900,
+    "gate": {
+      "minRows": 647,
+      "maxKeyLoss": 0,
+      "dateField": "year"
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/rail-travel.csv",
+      "name": "rail-travel",
+      "title": "Rail travel by country and year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or the European Union (its 27 members today).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's code. Greece is EL.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "million_passenger_km",
+            "type": "integer",
+            "description": "Distance travelled by train within the country, in millions of passenger-kilometres (one person travelling one kilometre). Blank where it isn't published."
+          },
+          {
+            "name": "million_trips",
+            "type": "number",
+            "description": "Train trips, in millions. A journey with a change of company or a border can be counted more than once."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Average population in the year."
+          },
+          {
+            "name": "km_per_resident",
+            "type": "integer",
+            "description": "Passenger-kilometres divided by population, worked out by DataHub."
+          },
+          {
+            "name": "new_method",
+            "type": "string",
+            "description": "yes where Eurostat marks a break in the figures, no otherwise.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "change-since-2019",
+      "title": "Rail travel in Spain is up by a third since 2019. In Greece it is down by more than 40%",
+      "description": "Change in passenger-kilometres (one person travelling one kilometre) from 2019 to 2025. Very small railways are left out, and so are Hungary and the Netherlands, which changed method, and countries without a figure for both years.",
+      "resources": [
+        "rail-travel"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 21
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.million_passenger_km)",
+            "as": "km"
+          },
+          {
+            "filter": "datum.yr === 2019 || datum.yr === 2025"
+          },
+          {
+            "filter": "datum.country !== 'Hungary' && datum.country !== 'Netherlands' && datum.km > 0"
+          },
+          {
+            "calculate": "datum.yr === 2019 ? datum.km : null",
+            "as": "a"
+          },
+          {
+            "calculate": "datum.yr === 2025 ? datum.km : null",
+            "as": "b"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "max",
+                "field": "a",
+                "as": "a"
+              },
+              {
+                "op": "max",
+                "field": "b",
+                "as": "b"
+              }
+            ],
+            "groupby": [
+              "country"
+            ]
+          },
+          {
+            "filter": "datum.a >= 100 && datum.b > 0"
+          },
+          {
+            "calculate": "100 * (datum.b / datum.a - 1)",
+            "as": "chg"
+          },
+          {
+            "calculate": "format(datum.chg, '+.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "chg",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6
+            }
+          },
+          "x": {
+            "field": "chg",
+            "type": "quantitative",
+            "title": "Change in distance travelled by train, 2019 to 2025, %",
+            "scale": {
+              "domain": [
+                -55,
+                80
+              ],
+              "nice": false
+            },
+            "axis": {
+              "tickCount": 7
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.country === 'Spain'",
+                    "value": "#2563eb"
+                  },
+                  {
+                    "test": "datum.country === 'Greece'",
+                    "value": "#d97706"
+                  }
+                ],
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "a",
+                  "type": "quantitative",
+                  "title": "2019, million passenger-km",
+                  "format": ","
+                },
+                {
+                  "field": "b",
+                  "type": "quantitative",
+                  "title": "2025, million passenger-km",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "fontSize": 11,
+              "color": "#374151",
+              "dx": {
+                "expr": "datum.chg < 0 ? -18 : 18"
+              }
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "distance-per-resident",
+      "title": "Switzerland's trains carry people 2,600 km a year for each resident, the most of 27 European countries",
+      "description": "Passenger-kilometres by train in 2025 divided by population. It counts everyone travelling in the country, visitors included. Bosnia and Herzegovina, North Macedonia and Liechtenstein, with very small railways, are left out. Belgium has no recent figure.",
+      "resources": [
+        "rail-travel"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 21
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.km_per_resident)",
+            "as": "per"
+          },
+          {
+            "filter": "datum.yr === 2025 && datum.per > 0"
+          },
+          {
+            "filter": "datum.country !== 'Liechtenstein' && datum.country !== 'North Macedonia' && datum.country !== 'Bosnia and Herzegovina'"
+          },
+          {
+            "calculate": "format(datum.per, ',.0f')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "per",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6
+            }
+          },
+          "x": {
+            "field": "per",
+            "type": "quantitative",
+            "title": "Kilometres by train for each resident, 2025",
+            "scale": {
+              "domain": [
+                0,
+                2800
+              ],
+              "nice": false
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.country === 'Switzerland'",
+                  "value": "#2563eb"
+                },
+                "value": "#b6bcc6"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 11,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
