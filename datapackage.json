@@ -1,7 +1,7 @@
 {
   "name": "europe-rail-travel",
   "title": "Rail Travel in Europe by Country",
-  "description": "How far people travel by train in 33 European countries, each year since 2004, in total and for each resident. Spain is up by a third since 2019; Greece is down by more than 40%.",
+  "description": "How far people travel by train in 33 European countries since 2004, by year, in total and for each resident. Spain is up by a third since 2019; Greece is down by more than 40%.",
   "keywords": [
     "rail travel by country",
     "europe train travel statistics",
@@ -118,7 +118,7 @@
     {
       "name": "change-since-2019",
       "title": "Rail travel in Spain is up by a third since 2019. In Greece it is down by more than 40%",
-      "description": "Change in passenger-kilometres (one person travelling one kilometre) from 2019 to 2025. Very small railways are left out, and so are Hungary and the Netherlands, which changed method, and countries without a figure for both years.",
+      "description": "Change in passenger-kilometres (one person travelling one kilometre) from 2019 to 2025. Very small railways are left out, and so are Hungary and the Netherlands, which changed method, and countries without a figure for both years. Poland is one of those: another Eurostat table shows it up by about 40%.",
       "resources": [
         "rail-travel"
       ],
@@ -272,7 +272,7 @@
     {
       "name": "distance-per-resident",
       "title": "Switzerland's trains carry people 2,600 km a year for each resident, the most of 27 European countries",
-      "description": "Passenger-kilometres by train in 2025 divided by population. It counts everyone travelling in the country, visitors included. Bosnia and Herzegovina, North Macedonia and Liechtenstein, with very small railways, are left out. Belgium has no recent figure.",
+      "description": "Passenger-kilometres by train in 2025 divided by population. It counts everyone travelling in the country, visitors included. Bosnia and Herzegovina, North Macedonia and Liechtenstein, with very small railways, are left out. So are Belgium and Montenegro, which have no figure for 2025, and Ukraine, which has no population figure.",
       "resources": [
         "rail-travel"
       ],
